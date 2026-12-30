@@ -1,0 +1,173 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-cairo: "Cairo", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+  --color-navy-950: #0b1e36;
+  --color-navy-900: #102a4c;
+  --color-navy-800: #173a66;
+  --color-navy-700: #214d85;
+  --color-gold-400: #fbbf24;
+  --color-gold-500: #f59e0b;
+  --color-gold-600: #d97706;
+  --color-neon-green: #22c55e;
+  --color-neon-cyan: #38bdf8;
+  --color-neon-rose: #ef4444;
+}
+
+* {
+  -webkit-tap-highlight-color: transparent;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  font-family: "Cairo", sans-serif;
+  background-color: #0b1e36;
+  color: #f8fafc;
+  overflow-x: hidden;
+  touch-action: manipulation;
+}
+
+button,
+[role="button"],
+input,
+select,
+label {
+  touch-action: manipulation;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.surface-panel {
+  background: rgba(16, 42, 76, 0.96);
+  border: 1px solid rgba(148, 197, 255, 0.16);
+}
+
+.studio-frame {
+  background: linear-gradient(160deg, #112d52 0%, #0b1e36 100%);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 12px 28px rgba(3, 10, 22, 0.34);
+}
+
+.game-card {
+  background: #122e52;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  transition: transform 0.18s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.18s ease;
+}
+
+.game-card:hover {
+  border-color: rgba(56, 189, 248, 0.65);
+  transform: translateY(-2px);
+}
+
+.game-card:hover img {
+  transform: scale(1.03);
+}
+
+.game-card:active {
+  transform: scale(0.98);
+}
+
+.crash-orange-btn {
+  background: linear-gradient(180deg, #fb8c1a 0%, #ea580c 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 6px 16px rgba(234, 88, 12, 0.32);
+}
+
+.crash-orange-btn:hover:not(:disabled) {
+  background: linear-gradient(180deg, #fba03b 0%, #f97316 100%);
+}
+
+.crash-cash-btn {
+  background: linear-gradient(180deg, #22c55e 0%, #15803d 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.32), 0 6px 16px rgba(21, 128, 61, 0.32);
+}
+
+.crash-cash-btn:hover:not(:disabled) {
+  background: linear-gradient(180deg, #4ade80 0%, #16a34a 100%);
+}
+
+.felt-table {
+  background:
+    radial-gradient(circle at 50% 18%, rgba(16, 185, 129, 0.22), transparent 58%),
+    radial-gradient(circle at 50% 100%, rgba(9, 24, 44, 0.94), rgba(6, 56, 44, 0.96) 72%);
+  border: 1px solid rgba(56, 189, 248, 0.28);
+  box-shadow: inset 0 0 44px rgba(0, 0, 0, 0.6);
+}
+
+.playing-card {
+  background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
+  color: #0f172a;
+  border-radius: 10px;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.38);
+}
+
+.playing-card-back {
+  background:
+    repeating-linear-gradient(
+      45deg,
+      #173a66,
+      #173a66 6px,
+      #102a4c 6px,
+      #102a4c 12px
+    );
+  border: 2px solid rgba(251, 191, 36, 0.65);
+  border-radius: 10px;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.38);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(-10px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-toast-in {
+  animation: toast-in 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes reel-spin {
+  0% {
+    transform: translateY(-14px);
+    opacity: 0.7;
+  }
+  50% {
+    transform: translateY(14px);
+    opacity: 0.9;
+  }
+  100% {
+    transform: translateY(-14px);
+    opacity: 0.7;
+  }
+}
+
+.animate-reel-spin {
+  animation: reel-spin 0.16s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-toast-in,
+  .animate-reel-spin {
+    animation: none;
+  }
+  .game-card {
+    transition: none;
+  }
+}
